@@ -1,0 +1,19 @@
+name: validate
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.15.0
+      - name: Terraform fmt check
+        run: terraform fmt -check -recursive
+      - name: Validate input helper
+        run: ./scripts/validate-inputs.sh v202507-1 16 7.1
